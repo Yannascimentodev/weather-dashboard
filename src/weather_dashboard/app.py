@@ -29,16 +29,16 @@ if pesquisar and local.strip():
 
     st.divider()
 
-    col1, col2, col3 = st.columns(3)
-
+    col1, col2 = st.columns(2)
+    
     with col1:
         st.metric("Temperatura", f"{dados_clima[0]} °C")
 
     with col2:
         st.metric("Sensação térmica", f"{dados_clima[1]} °C")
 
-    with col3:
-        st.metric("Condição", dados_clima[2])
+    st.write("Condição")
+    st.subheader(dados_clima[2])
 
     col4, col5 = st.columns(2)
 
@@ -47,3 +47,27 @@ if pesquisar and local.strip():
 
     with col5:
         st.metric("Vento", f"{dados_clima[4]} km/h")
+    st.divider()
+    st.subheader("Previsão para os próximos dias")
+
+    colunas = st.columns(3)
+
+    for coluna, dia in zip(colunas, dados_clima[9]):
+        with coluna:
+            st.write(dia["date"])
+
+            st.write(dia["day"]["condition"]["text"])
+
+            st.metric(
+                "Temperatura máxima",
+                f'{dia["day"]["maxtemp_c"]} °C'
+            )
+
+            st.metric(
+                "Temperatura mínima",
+                f'{dia["day"]["mintemp_c"]} °C'
+            )
+
+            st.write(
+                f'Chance de chuva: {dia["day"]["daily_chance_of_rain"]}%'
+            )

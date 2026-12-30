@@ -4,10 +4,10 @@ import os
 
 import streamlit as st
 
-BASE_URL = "https://api.weatherapi.com/v1/current.json"
+BASE_URL = "https://api.weatherapi.com/v1/forecast.json"
 
 
-def buscar_clima(local):
+def buscar_clima(local, dias=3):
     api_key = os.getenv("WEATHER_API_KEY")
 
     if not api_key:
@@ -18,7 +18,8 @@ def buscar_clima(local):
     parametros = {
         "key": api_key,
         "q": local,
-        "lang": "pt"
+        "lang": "pt",
+        "days": dias
     }
 
     requisicao = requests.get(BASE_URL, params=parametros)
@@ -33,6 +34,5 @@ def buscar_clima(local):
     regiao = dados["location"]["region"]
     pais = dados["location"]["country"]
     ultima_atualizacao = dados["current"]["last_updated"]
-
-
-    return temperatura, sensacao_termica, condicao, umidade,  vento, cidade, regiao, pais, ultima_atualizacao
+    previsao = dados["forecast"]["forecastday"]
+    return temperatura, sensacao_termica, condicao, umidade,  vento, cidade, regiao, pais, ultima_atualizacao, previsao
