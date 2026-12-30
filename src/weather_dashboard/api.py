@@ -2,14 +2,22 @@ import requests
 
 import os
 
+import streamlit as st
+
 BASE_URL = "https://api.weatherapi.com/v1/current.json"
 
 
-def buscar_clima():
+def buscar_clima(local):
     api_key = os.getenv("WEATHER_API_KEY")
+
+    if not api_key:
+        try:
+            api_key = st.secrets["WEATHER_API_KEY"]
+        except (KeyError, FileNotFoundError):
+            raise RuntimeError("Chave da API não configurada.")    
     parametros = {
         "key": api_key,
-        "q": "-10.01361,-37.89417",
+        "q": local,
         "lang": "pt"
     }
 
@@ -28,5 +36,3 @@ def buscar_clima():
 
 
     return temperatura, sensacao_termica, condicao, umidade,  vento, cidade, regiao, pais, ultima_atualizacao
-
-temperatura, sensacao_termica, condicao, umidade, vento, cidade, regiao, pais, ultima_atualizacao = buscar_clima()
